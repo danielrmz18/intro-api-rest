@@ -1,0 +1,101 @@
+:root{
+  --bg1:#0b1220;
+  --bg2:#111c33;
+  --glass: rgba(255,255,255,.08);
+  --glass2: rgba(255,255,255,.12);
+  --border: rgba(255,255,255,.14);
+}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(1200px 700px at 20% 10%, rgba(86, 180, 255, .20), transparent 60%),
+    radial-gradient(900px 600px at 80% 20%, rgba(145, 92, 255, .18), transparent 60%),
+    radial-gradient(900px 600px at 60% 90%, rgba(0, 255, 200, .10), transparent 60%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+  color: #e8eefc;
+}
+
+.glass-nav{
+  background: linear-gradient(90deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.brand-dot{
+  width:10px;height:10px;border-radius:999px;
+  background: linear-gradient(135deg, #7dd3fc, #a78bfa);
+  box-shadow: 0 0 18px rgba(125, 211, 252, .55);
+}
+
+.hero{
+  background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+  backdrop-filter: blur(10px);
+}
+
+.hero-stats{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat{
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.stat-label{ font-size:.85rem; color: rgba(232,238,252,.75); }
+.stat-value{ font-size:1.05rem; font-weight: 600; margin-top: 6px; }
+
+.table{
+  color: #e8eefc;
+}
+
+.table-head th{
+  background: rgba(255,255,255,.08);
+  color:#e8eefc;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(10px);
+}
+
+.table td, .table th{
+  border-color: rgba(255,255,255,.10) !important;
+}
+
+.card{
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  backdrop-filter: blur(10px);
+}
+
+.modal-glass{
+  background: linear-gradient(135deg, rgba(25,35,60,.92), rgba(15,22,40,.92));
+  color:#e8eefc;
+  border: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(12px);
+}
+
+.form-control, .form-select, .input-group-text{
+  background: rgba(255,255,255,.08) !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  color:#e8eefc !important;
+}
+
+.form-control::placeholder{
+  color: rgba(232,238,252,.55);
+}
+
+.btn-outline-lightish{
+  border-color: rgba(255,255,255,.25);
+  color: rgba(232,238,252,.92);
+}
+.btn-outline-lightish:hover{
+  background: rgba(255,255,255,.10);
+}
+
+.empty-icon{
+  font-size: 2.5rem;
+  opacity: .85;
+}

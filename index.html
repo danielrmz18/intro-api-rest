@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dispositivos IoT · CRUD</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Topbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark glass-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <span class="brand-dot"></span>
+        <span>Dispositivos IoT</span>
+        <span class="badge text-bg-light ms-2">CRUD</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <button id="btnRefresh" class="btn btn-outline-light btn-sm">
+          <i class="bi bi-arrow-clockwise"></i> Recargar
+        </button>
+        <button id="btnNew" class="btn btn-light btn-sm">
+          <i class="bi bi-plus-lg"></i> Nuevo
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <!-- Hero -->
+    <section class="hero card border-0 shadow-sm overflow-hidden mb-4">
+      <div class="card-body p-4 p-md-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <h1 class="display-6 fw-semibold mb-2">Panel de control</h1>
+            <p class="text-secondary mb-0">
+              Administra tus <b>dispositivos IoT</b> con operaciones <b>Crear · Leer · Actualizar · Eliminar</b>.
+              La dirección se controla por <b>código 1–9</b> y se mapea a texto automáticamente.
+            </p>
+          </div>
+          <div class="col-lg-5">
+            <div class="hero-stats">
+              <div class="stat">
+                <div class="stat-label">Total</div>
+                <div id="statTotal" class="stat-value">—</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Última carga</div>
+                <div id="statLastLoad" class="stat-value">—</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Estado</div>
+                <div id="statStatus" class="stat-value">
+                  <span class="badge rounded-pill text-bg-secondary">Esperando</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6">
+            <div class="input-group">
+              <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+              <input id="searchInput" type="search" class="form-control" placeholder="Buscar por nombre, IP, dirección..." />
+              <button id="btnClearSearch" class="btn btn-outline-secondary" type="button">Limpiar</button>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <select id="filterDireccion" class="form-select">
+              <option value="">Todas las direcciones</option>
+            </select>
+          </div>
+
+          <div class="col-md-3 d-grid d-md-flex justify-content-md-end gap-2">
+            <button id="btnSeed" class="btn btn-outline-lightish">
+              <i class="bi bi-stars"></i> Crear ejemplo
+            </button>
+            <button id="btnDeleteAll" class="btn btn-outline-danger">
+              <i class="bi bi-trash3"></i> Borrar todo
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Table -->
+    <section class="card border-0 shadow-sm">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-head sticky-top">
+              <tr>
+                <th class="ps-3">ID</th>
+                <th>Dispositivo</th>
+                <th>Dirección</th>
+                <th>Fecha/Hora</th>
+                <th>IP Cliente</th>
+                <th class="text-end pe-3">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- rows -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="p-5 text-center d-none">
+          <div class="empty-icon mb-3"><i class="bi bi-box-seam"></i></div>
+          <h5 class="mb-2">Sin registros</h5>
+          <p class="text-secondary mb-3">Crea tu primer dispositivo para empezar.</p>
+          <button id="btnEmptyNew" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Crear dispositivo
+          </button>
+        </div>
+
+        <div id="loadingState" class="p-5 text-center d-none">
+          <div class="spinner-border" role="status" aria-hidden="true"></div>
+          <div class="text-secondary mt-3">Cargando datos...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Create/Edit -->
+  <div class="modal fade" id="deviceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow modal-glass">
+        <div class="modal-header border-0">
+          <h5 id="modalTitle" class="modal-title fw-semibold">Nuevo dispositivo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <form id="deviceForm" class="modal-body pt-0">
+          <input type="hidden" id="deviceId" />
+
+          <div class="mb-3">
+            <label class="form-label">Nombre del dispositivo</label>
+            <input id="deviceName" class="form-control" placeholder="Ej. Rover-01" required maxlength="60" />
+            <div class="form-text">Usa un nombre corto y único.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Dirección (código)</label>
+            <select id="direccionCode" class="form-select" required></select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Dirección (texto)</label>
+            <input id="direccionText" class="form-control" readonly />
+            <div class="form-text">Se autocompleta según el código.</div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Fecha/Hora</label>
+              <input id="dateTime" class="form-control" placeholder="ISO o texto" />
+              <div class="form-text">Si lo dejas vacío, se genera automáticamente.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">IP Cliente</label>
+              <input id="ipClient" class="form-control" placeholder="Ej. 192.168.1.10" />
+              <div class="form-text">Opcional (puedes escribir la IP local).</div>
+            </div>
+          </div>
+
+          <div class="modal-footer border-0 px-0 pb-0 mt-4">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+              Cancelar
+            </button>
+            <button id="btnSave" type="submit" class="btn btn-primary">
+              <i class="bi bi-save2"></i> Guardar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div id="toastMsg" class="toast-body">Listo.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="./app.js"></script>
+</body>
+</html>
